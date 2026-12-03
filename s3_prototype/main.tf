@@ -51,6 +51,15 @@ resource "aws_s3_bucket_lifecycle_configuration" "delete_incomplete_multipart_up
       id     = rule.value.id
       status = rule.value.status
 
+      dynamic "transition" {
+        for_each = length(keys(lookup(rule.value, "transition", {}))) == 0 ? [] : [rule.value.transition]
+        content {
+          date          = lookup(transition.value, "date", null)
+          days          = lookup(transition.value, "days", null)
+          storage_class = transition.value.storage_class
+        }
+      }
+
       dynamic "expiration" {
         for_each = length(keys(lookup(rule.value, "expiration", {}))) == 0 ? [] : [rule.value.expiration]
         content {
