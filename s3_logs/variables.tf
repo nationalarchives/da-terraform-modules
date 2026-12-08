@@ -40,3 +40,9 @@ variable "enable_log_bucket_lifecycle" {
   type        = bool
   default     = false
 }
+
+variable "use_account_regional_namespace" {
+  description = "The bucket name uses the account regional namespace"
+  default     = false
+  type        = bool
+}

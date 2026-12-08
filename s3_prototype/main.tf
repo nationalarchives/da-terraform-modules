@@ -1,11 +1,31 @@
+locals {
+  # Omit the namespace to use AWS's global default and avoid replacing buckets
+  # whose state predates the attribute when planning without refresh.
+  bucket_namespace        = var.use_account_regional_namespace ? "account-regional" : null
+  account_regional_suffix = "${data.aws_caller_identity.current.account_id}-${data.aws_region.current.region}-an"
+
+  has_log_bucket_suffix = var.use_account_regional_namespace ? endswith(var.bucket_name, "-logs-${local.account_regional_suffix}") : endswith(var.bucket_name, "-logs")
+
+  name_has_valid_length = length(var.bucket_name) <= 63
+}
+
 resource "aws_s3_bucket" "bucket" {
-  bucket = var.bucket_name
+  bucket           = var.bucket_name
+  bucket_namespace = local.bucket_namespace
   tags = merge(
     var.common_tags,
     tomap(
       { "Name" = var.bucket_name, "BackupPolicy" = var.backup_policy_tag }
     )
   )
+
+  lifecycle {
+    # Gives clearer log error if bucket name exceeds 63 characters
+    precondition {
+      condition     = local.name_has_valid_length
+      error_message = "The bucket name must not exceed 63 characters"
+    }
+  }
 }
 
 resource "aws_s3_bucket_public_access_block" "bucket_public_access" {
@@ -96,7 +116,7 @@ resource "aws_s3_bucket_lifecycle_configuration" "delete_incomplete_multipart_up
   }
 
   dynamic "rule" {
-    for_each = var.enable_log_bucket_lifecycle && var.apply_resource && endswith(var.bucket_name, "-logs") ? var.log_bucket_lifecycle_rules : []
+    for_each = var.enable_log_bucket_lifecycle && var.apply_resource && local.has_log_bucket_suffix ? var.log_bucket_lifecycle_rules : []
     iterator = rule
     content {
       id     = rule.value.id

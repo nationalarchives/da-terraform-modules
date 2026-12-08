@@ -94,3 +94,9 @@ variable "bucket_versioning_status" {
     error_message = "The versioning status must be one of these: Enabled, Suspended, Disabled."
   }
 }
+
+variable "create_account_regional_buckets" {
+  description = "Set whether the created buckets should use the account regional namespace ('-{account}-{region}-an' suffix will be added to bucket names)"
+  default     = false
+  type        = bool
+}

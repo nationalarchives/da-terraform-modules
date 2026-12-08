@@ -1,5 +1,5 @@
 output "s3_bucket_arn" {
-  value = "arn:aws:s3:::${var.bucket_name}"
+  value = "arn:aws:s3:::${local.bucket_name}"
 }
 
 output "s3_bucket_id" {
@@ -7,5 +7,5 @@ output "s3_bucket_id" {
 }
 
 output "s3_bucket_name" {
-  value = var.bucket_name
+  value = local.bucket_name
 }

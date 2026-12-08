@@ -10,4 +10,5 @@ module "log_bucket" {
   backup_policy_tag                      = var.backup_policy_tag
   enable_log_bucket_lifecycle            = var.enable_log_bucket_lifecycle
   log_bucket_lifecycle_rules             = var.log_bucket_lifecycle_rules
+  use_account_regional_namespace         = var.use_account_regional_namespace
 }
