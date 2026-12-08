@@ -79,7 +79,7 @@ Full list of the available AWS managed rules is available here: https://docs.aws
 
 ## Self-signed certificates
 
-The `self_signed_certificate` module creates a 14-day self-signed certificate and imports it into ACM without DNS validation. It is intended for temporary environments, such as disaster-recovery exercises. Clients will not trust the certificate unless it's explicitly trusted. Replace it with a publicly validated certificate when the environment is ready for use.
+The `self_signed_certificate` module creates a self-signed certificate and imports it into ACM without DNS validation. It is intended for temporary environments, such as disaster-recovery exercises. Clients will not trust the certificate unless it's explicitly trusted. Replace it with a publicly validated certificate when the environment is ready for use.
 
 ## AWS Access Analyzer
 
