@@ -77,6 +77,10 @@ Calling modules can choose whatever set of AWS managed rules are most appropriat
 
 Full list of the available AWS managed rules is available here: https://docs.aws.amazon.com/waf/latest/developerguide/aws-managed-rule-groups-list.html
 
+## Self-signed certificates
+
+The `self_signed_certificate` module creates a self-signed certificate and imports it into ACM without DNS validation. It is intended for temporary environments, such as disaster-recovery exercises. Clients will not trust the certificate unless it's explicitly trusted. Replace it with a publicly validated certificate when the environment is ready for use.
+
 ## AWS Access Analyzer
 
 This Terraform module provisions an **AWS Access Analyzer** instance and optionally defines an **archive rule** to filter findings. The archive rule supports customizable criteria using comparators such as `contains`, `eq`, `exists`, and `neq`.
