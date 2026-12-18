@@ -3,6 +3,9 @@ resource "aws_api_gateway_rest_api" "rest_api" {
   body = var.api_definition
   tags = var.common_tags
 
+  security_policy      = var.security_policy
+  endpoint_access_mode = var.endpoint_access_mode
+
   dynamic "endpoint_configuration" {
     for_each = length(var.endpoint_configuration.types) == 0 ? [] : ["do_it"]
     content {
